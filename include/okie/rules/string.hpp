@@ -45,6 +45,17 @@ namespace okie {
     template<size_t N>
     constexpr auto min_len() { return MinLen<N>{}; }
 
+    template<size_t N>
+    struct MaxLen {
+        constexpr std::optional<std::string_view> operator()(std::string_view s) const {
+            if (utf8_len(s) > N) return "Value too long";
+            return std::nullopt;
+        }
+    };
+
+    template<size_t N>
+    constexpr auto max_len() { return MaxLen<N>{}; }
+
     struct IsEmail {
         std::optional<std::string_view> operator()(const std::string_view s) const {
             if (s.find('@') == std::string_view::npos) return "Invalid email";
@@ -67,12 +78,13 @@ namespace okie {
     struct IsAlphanumeric {
         constexpr std::optional<std::string_view> operator()(std::string_view s) const {
             if (s.empty()) return "Value is empty";
-            for (const char c : s) {
+            for (const char c: s) {
                 if (!std::isalnum(static_cast<unsigned char>(c))) return "Must be alphanumeric";
             }
             return std::nullopt;
         }
     };
+
     constexpr auto is_alphanumeric() { return IsAlphanumeric{}; }
 
     struct IsUuid {
@@ -84,5 +96,6 @@ namespace okie {
             return std::nullopt;
         }
     };
+
     constexpr auto is_uuid() { return IsUuid{}; }
 }
