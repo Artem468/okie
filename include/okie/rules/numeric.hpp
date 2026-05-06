@@ -1,5 +1,4 @@
 #pragma once
-#include "../concepts.hpp"
 
 namespace okie {
     template<auto Min, auto Max>
